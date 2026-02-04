@@ -1,0 +1,99 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Регистрация | OLIMP{% endblock %}
+
+{% block content %}
+<style>
+    /* Центрируем карточку регистрации */
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 200px);
+    }
+
+    .auth-card {
+        background: #ffffff; /* Прямое указание цвета вместо проблемной переменной */
+        padding: 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        border: 1px solid #e2e8f0;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .auth-card h2 {
+        margin-bottom: 1.5rem;
+        color: #0d47a1;
+        text-align: center;
+        font-weight: 800;
+    }
+
+    /* Стилизация стандартных полей Django Form */
+    .auth-form p {
+        margin-bottom: 1rem;
+    }
+
+    .auth-form label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #475569;
+    }
+
+    .auth-form input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .auth-form input:focus {
+        border-color: #0d47a1;
+    }
+
+    .auth-form .helptext {
+        display: block;
+        font-size: 0.75rem;
+        color: #94a3b8;
+        margin-top: 4px;
+    }
+
+    .auth-footer {
+        margin-top: 1.5rem;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #64748b;
+    }
+
+    .auth-footer a {
+        color: #0d47a1;
+        text-decoration: none;
+        font-weight: 600;
+    }
+</style>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Создать аккаунт</h2>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            {# Рендерим форму. Если PyCharm ругается на as_p, это ложная тревога #}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-main" style="width: 100%; margin-top: 1rem; padding: 12px;">
+                Зарегистрироваться
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

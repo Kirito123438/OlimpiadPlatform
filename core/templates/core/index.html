@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 4rem 1rem; background: linear-gradient(135deg, #f5f7ff 0%, #ebf0ff 100%); border-radius: 30px; border: 1px solid #e0e7ff; margin-bottom: 3rem;">
+    <h1 style="font-size: 3.5rem; color: #1e1b4b; margin-bottom: 1rem; font-weight: 800;">Добро пожаловать в OLIMP</h1>
+    <p style="font-size: 1.2rem; color: #475569; max-width: 650px; margin: 0 auto 2.5rem;">
+        Персональная платформа для тренировок и соревнований. Решай задачи, повышай рейтинг и сражайся в дуэлях.
+    </p>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'register' %}" class="btn-main" style="padding: 16px 40px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);">Начать обучение</a>
+    {% else %}
+        <a href="{% url 'task_list' %}" class="btn-main" style="padding: 16px 40px;">Продолжить решать</a>
+    {% endif %}
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+    <div class="card">
+        <i class="fas fa-laptop-code fa-2x" style="color: #4f46e5; margin-bottom: 1rem;"></i>
+        <h3>Банк задач</h3>
+        <p style="color: #64748b;">Сотни задач олимпиадного уровня с моментальной проверкой.</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-bolt fa-2x" style="color: #f59e0b; margin-bottom: 1rem;"></i>
+        <h3>PvP Сражения</h3>
+        <p style="color: #64748b;">Бросай вызов другим игрокам и решай задачи на скорость.</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-star fa-2x" style="color: #10b981; margin-bottom: 1rem;"></i>
+        <h3>Рейтинг</h3>
+        <p style="color: #64748b;">Следи за своим прогрессом и занимай первые места в топе.</p>
+    </div>
+</div>
+{% endblock %}

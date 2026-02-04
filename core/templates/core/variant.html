@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="card" style="max-width: 900px; margin: 0 auto;">
+    <h1 style="text-align: center;">📝 Ваш вариант</h1>
+    <hr>
+    {% for task in tasks %}
+        <div style="margin-bottom: 2rem; padding: 1rem; border-left: 4px solid #0d47a1;">
+            <h3>Задание №{{ forloop.counter }}</h3>
+            <p>{{ task.description|linebreaks }}</p>
+            <a href="{% url 'solve_task' task.id %}" class="btn-main" style="font-size: 0.8rem; padding: 5px 15px;">Решить</a>
+        </div>
+    {% endfor %}
+    <button onclick="window.print()" class="btn-main" style="background: #64748b; width: 100%;">🖨️ Печать варианта</button>
+</div>
+{% endblock %}

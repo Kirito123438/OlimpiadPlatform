@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="header" style="padding: 1.5rem; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+    <h1 style="font-size: 2rem; margin: 0;"><i class="fas fa-book-open"></i> Банк задач</h1>
+    <a href="{% url 'generate_variant' %}" class="btn-main" style="background: #43a047;">
+        <i class="fas fa-random"></i> Собрать вариант
+    </a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+    {% for task in tasks %}
+    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                <span style="background: #e3f2fd; color: #0d47a1; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">
+                    ID: {{ task.id }}
+                </span>
+                <span style="color: #666; font-size: 0.9rem;"><i class="fas fa-star"></i> {{ task.difficulty|default:"Средний" }}</span>
+            </div>
+            <h3 style="margin-bottom: 1rem; color: #333;">{{ task.title }}</h3>
+            <p style="color: #666; font-size: 0.95rem; margin-bottom: 1.5rem;">{{ task.description|truncatewords:15 }}</p>
+        </div>
+        <a href="{% url 'solve_task' task.id %}" class="btn-main" style="width: 100%; justify-content: center;">
+            Решать задачу
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

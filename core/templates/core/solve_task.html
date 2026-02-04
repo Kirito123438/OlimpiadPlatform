@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="card" style="max-width: 700px; margin: auto;">
+    <h2>{{ task.title }}</h2>
+    <p style="font-size: 1.2rem; background: #f1f5f9; padding: 20px; border-radius: 10px;">{{ task.description }}</p>
+
+    {% if result == 'correct' %}
+        <div style="color: #10b981; font-weight: bold; margin-bottom: 1rem;">✅ Правильно! Рейтинг повышен.</div>
+    {% elif result == 'error' %}
+        <div style="color: #ef4444; font-weight: bold; margin-bottom: 1rem;">❌ Неверно, попробуй еще раз.</div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="start_time" value="{{ start_time }}">
+        <input type="text" name="answer" placeholder="Ваш ответ" required
+               style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc;">
+        <button type="submit" class="btn-main" style="width: 100%;">Проверить</button>
+    </form>
+    <br>
+    <a href="{% url 'task_list' %}" style="color: #64748b;">← Вернуться к списку</a>
+</div>
+{% endblock %}

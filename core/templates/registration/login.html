@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 4rem auto;">
+    <div class="card">
+        <h2 style="text-align: center; color: #0d47a1; margin-bottom: 2rem;">Вход в аккаунт</h2>
+        <form method="post">
+            {% csrf_token %}
+            <style>
+                input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+            </style>
+            {{ form.as_p }}
+            <button type="submit" class="btn-main" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                Войти
+            </button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+            Нет аккаунта? <a href="{% url 'register' %}" style="color: #0d47a1;">Зарегистрироваться</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

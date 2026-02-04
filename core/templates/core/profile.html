@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto;">
+    <h1 style="margin-bottom: 2rem;">Личный кабинет: {{ user.username }}</h1>
+
+    <div style="display: grid; grid-template-columns: 2fr 1.2fr; gap: 2rem;">
+
+        <div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="card" style="text-align: center; border-bottom: 4px solid #4f46e5;">
+                    <small style="color: #64748b;">РЕЙТИНГ</small>
+                    <div style="font-size: 1.8rem; font-weight: 800;">{{ user.profile.rating }}</div>
+                </div>
+                <div class="card" style="text-align: center; border-bottom: 4px solid #10b981;">
+                    <small style="color: #64748b;">АККУРАТНОСТЬ</small>
+                    <div style="font-size: 1.8rem; font-weight: 800;">{{ user.profile.accuracy }}%</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> Аналитика</h3>
+                <hr>
+                <p>Решено задач: <b>{{ user.profile.tasks_solved }}</b></p>
+                <p>Всего попыток: <b>{{ user.profile.tasks_attempted }}</b></p>
+                <p>Средняя скорость: <b>{{ user.profile.average_speed }} сек.</b></p>
+                <p>Дней активности: <b>{{ user.profile.active_days_count }}</b></p>
+            </div>
+        </div>
+
+        <div class="card" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+            <h3><i class="fas fa-cog"></i> Настройки</h3>
+            <div style="margin: 1.5rem 0; padding: 1rem; background: white; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                <div style="margin-bottom: 1rem;">
+                    Статус таймера:
+                    <b>{% if user.profile.timer_enabled %}
+                        <span style="color: #10b981;">ВКЛ</span>
+                    {% else %}
+                        <span style="color: #ef4444;">ВЫКЛ</span>
+                    {% endif %}</b>
+                </div>
+                <a href="{% url 'toggle_timer' %}" class="btn-main"
+                   style="display: block; text-align: center; background: {% if user.profile.timer_enabled %}#ef4444{% else %}#10b981{% endif %};">
+                   {% if user.profile.timer_enabled %}Выключить{% else %}Включить{% endif %}
+                </a>
+            </div>
+
+            <form method="POST" action="{% url 'update_timer_settings' %}" style="padding: 1rem; background: white; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                {% csrf_token %}
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Лимит (мин):</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" name="minutes" value="{{ user.profile.time_limit }}" min="1" max="180"
+                           style="flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                    <button type="submit" class="btn-main" style="padding: 8px 20px;">ОК</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

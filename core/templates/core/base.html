@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLIMP Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #4f46e5; --bg: #f8fafc; --text: #1e293b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+        .navbar { background: white; padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); sticky: top; z-index: 1000; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        .nav-menu { display: flex; list-style: none; gap: 1.5rem; }
+        .nav-menu a { text-decoration: none; color: #64748b; font-weight: 600; transition: 0.2s; }
+        .nav-menu a:hover { color: var(--primary); }
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+        /* Выпадающее меню */
+        .profile-dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none; position: absolute; right: 0; background-color: white;
+            min-width: 180px; box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            border-radius: 12px; z-index: 1001; padding: 0.5rem 0; border: 1px solid #e2e8f0;
+        }
+        .dropdown-content a { color: var(--text); padding: 10px 16px; text-decoration: none; display: block; font-size: 0.9rem; }
+        .dropdown-content a:hover { background: #f1f5f9; color: var(--primary); }
+        .profile-dropdown:hover .dropdown-content { display: block; }
+
+        .btn-main { background: var(--primary); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+        .card { background: white; padding: 1.5rem; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .user-badge { background: #eef2ff; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{% url 'index' %}" class="logo"><i class="fas fa-rocket"></i> OLIMP</a>
+        <ul class="nav-menu">
+            <li><a href="{% url 'task_list' %}">Задачи</a></li>
+            <li><a href="{% url 'leaderboard' %}">Рейтинг</a></li>
+            <li><a href="{% url 'pvp_lobby' %}">PvP Дуэль</a></li>
+        </ul>
+        <div class="user-area">
+            {% if user.is_authenticated %}
+                <span class="user-badge">{{ user.profile.rating }} ELO</span>
+                <div class="profile-dropdown">
+                    <a href="#" style="text-decoration: none; color: var(--text); font-weight: 600;">
+                        <i class="fas fa-user-circle"></i> {{ user.username }} <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="{% url 'profile' %}"><i class="fas fa-user"></i> Профиль</a>
+                        <a href="{% url 'leaderboard' %}"><i class="fas fa-trophy"></i> Лидерборд</a>
+                        <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 5px 0;">
+                        <a href="{% url 'logout' %}" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                    </div>
+                </div>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-main">Войти</a>
+            {% endif %}
+        </div>
+    </nav>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

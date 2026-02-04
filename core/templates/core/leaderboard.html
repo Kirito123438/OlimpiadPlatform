@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    .l-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .l-table th { text-align: left; padding: 1rem; border-bottom: 2px solid #0d47a1; color: #0d47a1; }
+    .l-table td { padding: 1rem; border-bottom: 1px solid #eee; }
+    .rank { font-weight: bold; color: #1565c0; width: 50px; }
+    .elo { background: #e3f2fd; color: #0d47a1; padding: 4px 10px; border-radius: 6px; font-weight: bold; }
+</style>
+
+<div class="header" style="padding: 1.5rem; text-align: left;">
+    <h1 style="font-size: 2rem;"><i class="fas fa-trophy"></i> Таблица лидеров</h1>
+</div>
+
+<div class="card">
+    <table class="l-table">
+        <thead>
+            <tr>
+                <th>Место</th>
+                <th>Участник</th>
+                <th>Решено</th>
+                <th>Рейтинг ELO</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for profile in profiles %}
+            <tr>
+                <td class="rank">#{{ forloop.counter }}</td>
+                <td><i class="fas fa-user-circle"></i> {{ profile.user.username }}</td>
+                <td>{{ profile.tasks_solved }}</td>
+                <td><span class="elo">{{ profile.rating }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
